@@ -1,6 +1,6 @@
 # Object Oriented Programming (OOP) Part 2 - Cash Register Lab
 
-Now that we’ve discussed more about object oriented design philosophies and techniques like decorators we will be looking at building more complex objects. In this case we will be building a cash register object to simulate different functions of a cash register for an e-commerce site. 
+This project implements a small Python cash register model. It tracks item quantities and totals, applies a percentage discount, and supports voiding the most recent item transaction.
 
 ## Tools & Resources
 * [GitHub Repo](https://github.com/learn-co-curriculum/oop-p2-cash-register-lab)
@@ -15,9 +15,31 @@ Before we begin coding, let's complete the initial setup for this lesson:
   * Go to the provided GitHub repository link.
   * Fork the repository to your GitHub account.
   * Clone the forked repository to your local machine.
-* Open and Run File
-  * Open the project in VSCode.
-  * Run npm install to install all necessary dependencies.
+* Open the project in VS Code.
+* Install the locked Python dependencies and run the test suite:
+  ```bash
+  pipenv sync
+  pipenv run pytest
+  ```
+
+## Usage
+
+Use Python 3.8 or later with Pipenv. From the project root:
+
+```python
+from lib.cash_register import CashRegister
+
+register = CashRegister(discount=20)
+register.add_item("notebook", 4.25, quantity=2)
+register.add_item("pen", 1.50)
+register.void_last_transaction()
+register.apply_discount()
+
+assert round(register.total, 2) == 6.8
+assert register.items == ["notebook", "notebook"]
+```
+
+`discount` accepts integers from 0 to 100. Invalid assignments print `Not valid discount` and leave the previous value unchanged. Each call to `add_item` is recorded in `previous_transactions`; `void_last_transaction` removes the last recorded call and updates the total and item list. A zero discount prints `There is no discount to apply.`
 
 ### Task 1: Define the Problem
 
@@ -75,10 +97,7 @@ Cash Register
   * Add an object to the previous transactions with the item, price and quantity.
 * apply_discount()
   * Apply discount as percentage off from total
-  * Remove the last item of previous_transaction from array
-    * Ensure price reflects correctly
-    * Ensure items reflects correctly
-  * If no transactions in array print “There is no discount to apply.”
+  * If the discount is zero, print “There is no discount to apply.”
 * void_last_transaction()
   * Remove the last item of previous_transaction from the array.
     * Ensure the price reflects correctly.
